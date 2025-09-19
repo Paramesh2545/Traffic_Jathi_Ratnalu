@@ -1,0 +1,5 @@
+{
+  "name": "AI Traffic Simulation",
+  "description": "A dynamic web application that simulates a traffic intersection with cars and traffic light phases, built with React and Tailwind CSS.",
+  "requestFramePermissions": []
+}
