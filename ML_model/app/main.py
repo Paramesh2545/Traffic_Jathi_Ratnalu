@@ -4,14 +4,13 @@ from app.api.routes import router as api_router
 from typing import List
 import cv2
 import numpy as np
-# Update the import to the correct module where process_images_from_arrays is defined
-from app.app import process_images_from_arrays  # Import the function from utils module
+from app.app import process_images_from_arrays 
 from app.temp import temp_function
 app = FastAPI()
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173", "*"],  # Explicitly allow Vite dev server
+    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173", "*"], 
     allow_credentials=True,
     allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
     allow_headers=["*"],
@@ -21,14 +20,6 @@ app.add_middleware(
 def read_root():
     return {"message": "Welcome to the FastAPI project!"}
 
-@app.get("/health")
-def health_check():
-    print(temp_function())
-    return {temp_function()}
-
-@app.get("/test-cors")
-def test_cors():
-    return {"message": "CORS is working!", "status": "success"}
 
 def image_processing(images: List[UploadFile]):
     # Read image bytes and convert to numpy arrays
